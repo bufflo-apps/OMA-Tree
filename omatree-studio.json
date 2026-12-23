@@ -1,0 +1,50 @@
+{
+ "apps": [
+  {
+   "id": "bufflotree",
+   "name": "OMA-Tree",
+   "kind": "desktop",
+   "latest": "v14",
+   "zip_prefix": "omatree",
+   "design": "Fast explorer + folder-size TreeMap: disks/places/bookmarks/tree left, list/TreeMap right. Rust+Tauri, 6 themes, English default / Korean toggle.",
+   "features": [
+    "Folder sizes in background with TreeMap tiles",
+    "Rescan disks & folders (F5)",
+    "Move by drag & drop or cut/paste, rename, trash/permanent delete",
+    "Common progress status window: job name, current item, % + bar, done/total count and elapsed time while working; completion notice with Close button, error notice on failure. Unknown totals show an animated indeterminate bar (no fake %)."
+   ],
+   "memo": "v13 progress status window only; screen/menu/features unchanged from v12. PC build/run not yet confirmed. Renamed BuffloTree -> OMA-Tree v14 2026-12-24; id kept as bufflotree for history continuity.",
+   "links": [],
+   "github": "",
+   "site": "",
+   "versions": [
+    {
+     "version": "v14",
+     "date": "2026-12-24",
+     "note": "Renamed to OMA-Tree (OMA- distribution naming). No feature change.",
+     "blocked": false,
+     "status": "최신",
+     "memo": ""
+    },
+    {
+     "version": "v12",
+     "date": "2026-12-20",
+     "note": "Menubar layout like other Bufflo apps, nav+disk row above list.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v13",
+     "date": "2026-12-23",
+     "note": "Common progress status window: folder-size calc with real folder count %, rescan, move/delete/create/rename with count, completion/error notice with Close. Background size calc never overwrites a completion/error notice.",
+     "blocked": false,
+     "status": "최신",
+     "memo": ""
+    }
+   ],
+   "last_run_method": "",
+   "alarm_seen_version": ""
+  }
+ ]
+}

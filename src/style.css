@@ -1,0 +1,247 @@
+/* Bufflo common themes v1 — 6 themes for all Bufflo apps.
+   Dark 3 (from BuffloMP3): dark-green / navy / dark-gray.
+   Calm 3: caramel (existing) / light-gray / slate.
+   Usage: <html data-theme="dark-green">, persist the name,
+   and style everything with var(--bg) var(--panel) var(--text) etc. */
+html[data-theme="dark-green"]{color-scheme:dark;--bg:#050807;--panel:#0c1210;--panel2:#122019;--side:#07100c;--line:#1f3a2d;--line-soft:#16281e;--text:#e6f2ea;--muted:#93b3a1;--accent:#159947;--accent2:#35d07f;--on-accent:#04150a;--sel:#173d28;--hover:#122019;--input:#0a1510;--danger:#ff8a7a;--pending:#5f7f6e;--tile-text:#eafff1;--tile-meta:rgba(234,255,241,.85);--tile-border:rgba(5,8,7,.9);--drop:#1d4a30;--footer:rgba(12,18,16,.88)}
+html[data-theme="navy"]{color-scheme:dark;--bg:#070b14;--panel:#0d1526;--panel2:#14203a;--side:#0a1120;--line:#24365c;--line-soft:#182642;--text:#e8eefc;--muted:#93a5c9;--accent:#2f5fd0;--accent2:#8fb0ec;--on-accent:#ffffff;--sel:#1b2a47;--hover:#14203a;--input:#0a1222;--danger:#ff8a7a;--pending:#62779f;--tile-text:#eef3ff;--tile-meta:rgba(238,243,255,.85);--tile-border:rgba(7,11,20,.9);--drop:#24365c;--footer:rgba(13,21,38,.88)}
+html[data-theme="dark-gray"]{color-scheme:dark;--bg:#111214;--panel:#1a1c1f;--panel2:#22252a;--side:#141619;--line:#34383f;--line-soft:#26292f;--text:#eceff3;--muted:#a3abb6;--accent:#8a94a6;--accent2:#c2cad6;--on-accent:#111214;--sel:#2c313a;--hover:#22252a;--input:#15171a;--danger:#ff8a7a;--pending:#6f7784;--tile-text:#f2f4f7;--tile-meta:rgba(242,244,247,.85);--tile-border:rgba(17,18,20,.9);--drop:#343a44;--footer:rgba(26,28,31,.88)}
+:root,html[data-theme="caramel"]{color-scheme:light;--bg:#f3e6d3;--panel:#fffaf0;--panel2:#fbf3e2;--side:#fffaf0;--line:#d8c3a5;--line-soft:#ead9c2;--text:#43301f;--muted:#7a5c3e;--accent:#b7793c;--accent2:#8a5a24;--on-accent:#ffffff;--sel:#f0dcba;--hover:#f7ead2;--input:#ffffff;--danger:#a33327;--pending:#b39a78;--tile-text:#43301f;--tile-meta:rgba(67,48,31,.85);--tile-border:rgba(255,250,240,.9);--drop:#ffe1a8;--footer:rgba(243,230,211,.88)}
+html[data-theme="light-gray"]{color-scheme:light;--bg:#e8e9eb;--panel:#f7f7f8;--panel2:#eff0f2;--side:#f1f2f3;--line:#c9ccd1;--line-soft:#dde0e4;--text:#2b2e33;--muted:#666c75;--accent:#6b7280;--accent2:#4b5563;--on-accent:#ffffff;--sel:#dde1e6;--hover:#eceef0;--input:#ffffff;--danger:#a33327;--pending:#9aa0a8;--tile-text:#2b2e33;--tile-meta:rgba(43,46,51,.85);--tile-border:rgba(247,247,248,.9);--drop:#d3d8de;--footer:rgba(232,233,235,.88)}
+html[data-theme="slate"]{color-scheme:light;--bg:#e4e9ef;--panel:#f7f9fc;--panel2:#edf1f6;--side:#eef2f7;--line:#c2cedd;--line-soft:#d6dfea;--text:#26313f;--muted:#647488;--accent:#4a6a8a;--accent2:#36536f;--on-accent:#ffffff;--sel:#d7e2ee;--hover:#e6edf5;--input:#ffffff;--danger:#a33327;--pending:#8fa0b3;--tile-text:#26313f;--tile-meta:rgba(38,49,63,.85);--tile-border:rgba(247,249,252,.9);--drop:#cfe0f2;--footer:rgba(228,233,239,.88)}
+*{box-sizing:border-box}body{margin:0;font:13px sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{font-size:18px;color:var(--accent)}#path{flex:1;min-width:180px;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--text)}
+button,select{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--input);cursor:pointer;color:var(--text)}
+button:hover{background:var(--hover)}button:disabled{opacity:.45;cursor:default}
+#goBtn{background:var(--accent);color:var(--on-accent)}.chk{display:flex;gap:4px;align-items:center;white-space:nowrap}
+/* v8: BuffloZip-style toolbar — icon on top, name below */
+#toolbar{display:flex;gap:2px;align-items:stretch;padding:4px 8px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#toolbar button{display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:1px solid transparent;border-radius:8px;padding:4px 12px;color:var(--text)}
+#toolbar button:hover{background:var(--panel);border-color:var(--line)}
+#toolbar button:disabled{opacity:.4;cursor:default}
+#toolbar .ic{font-size:20px;line-height:1.1}
+#toolbar .lbl{font-size:12px;line-height:1.2;white-space:nowrap}
+#clipInfo{color:var(--muted)}
+main{flex:1;display:flex;min-height:0}
+#left{width:280px;min-width:200px;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:6px 0 24px}
+.sideTitle{font-weight:bold;color:var(--accent);padding:8px 12px 4px;font-size:12px;text-transform:uppercase}
+.sideItem{padding:4px 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sideItem:hover{background:var(--hover)}.sideItem.active{background:var(--sel)}
+.sideItem .del{float:right;color:var(--danger);visibility:hidden}.sideItem:hover .del{visibility:visible}
+.treeNode{white-space:nowrap}
+.treeRow{padding:3px 6px;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+.treeRow:hover{background:var(--hover)}.treeRow.active{background:var(--sel)}
+.treeRow .tw{display:inline-block;width:14px;color:var(--accent)}
+.treeKids{margin-left:16px}
+.dropHover{background:var(--drop)!important;outline:1px dashed var(--accent)}
+#right{flex:1;min-width:0}
+#status{padding:8px 12px;color:var(--muted);position:sticky;top:0;background:var(--bg);z-index:1}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+th{cursor:pointer;user-select:none}
+tr.dir{cursor:pointer}tr:hover{background:var(--hover)}tr.selected{background:var(--sel)}
+.bar{height:10px;background:var(--accent);border-radius:4px;min-width:2px}
+.pending{color:var(--pending)}
+#ctxMenu{position:fixed;display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:50;padding:4px;min-width:230px;max-width:360px}
+#ctxMenu .ctxTitle{padding:5px 10px;color:var(--muted);font-size:12px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line-soft);margin-bottom:3px}
+#ctxMenu .ctxItem{padding:6px 10px;cursor:pointer;border-radius:5px;white-space:nowrap}
+#ctxMenu .ctxItem:hover{background:var(--hover)}
+#ctxMenu .ctxItem.disabled{color:var(--pending);cursor:default}
+#ctxMenu .ctxItem.disabled:hover{background:transparent}
+#ctxMenu .ctxItem.danger{color:var(--danger)}
+#ctxMenu .ctxSep{height:1px;background:var(--line-soft);margin:4px 6px}
+.ctxActive{background:var(--drop)!important;outline:1px solid var(--accent)}
+footer{position:fixed;right:8px;bottom:4px;font-size:11px;color:var(--muted);background:var(--footer);padding:1px 5px;border-radius:4px}
+
+.sideTitle button{padding:0 6px;font-size:12px}
+.diskItem{padding:5px 12px;cursor:pointer}
+.diskItem:hover{background:var(--hover)}.diskItem.active{background:var(--sel)}
+.diskHead{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden}
+.diskHead b{color:var(--muted)}
+.diskBar{display:block;height:10px;background:var(--line-soft);border-radius:5px;overflow:hidden;margin:4px 0}
+.diskBar.wide{flex:0 1 260px;min-width:120px;margin:0}
+.diskFill{display:block;height:100%;border-radius:5px}
+.diskFill.ok{background:#7a9a4d}.diskFill.warn{background:#d99a2b}.diskFill.crit{background:#c0392b}
+.diskNums{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#curDisk{display:none;gap:10px;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#rescanBtn{color:var(--accent2);font-weight:bold}
+#rescanBtn:hover{background:var(--sel);border-color:var(--line)}
+#rescanBtn:disabled{color:var(--pending)}
+
+/* v6: sticky sort header + TreeMap view */
+#right{display:flex;flex-direction:column;overflow:hidden}
+#curDisk,#status{flex:none}
+#status{position:static}
+#tableWrap{flex:1;overflow:auto;min-height:0;background:var(--panel)}
+#tableWrap table{width:100%}
+#tableWrap thead th{position:sticky;top:0;z-index:3;background:var(--hover);box-shadow:0 1px 0 var(--line)}
+th .sortArrow{color:var(--accent);font-weight:bold}
+th.sorted{color:var(--accent2)}
+.viewSwitch{display:inline-flex;margin-left:8px;gap:2px}
+/* view switch keeps the same icon+name buttons; active one is filled */
+.viewSwitch button.active{background:var(--accent);color:var(--on-accent);font-weight:bold}
+#treemapWrap{flex:1;min-height:0;padding:8px;background:var(--panel2)}
+#treemap{position:relative;width:100%;height:100%;min-height:200px}
+.tile{position:absolute;overflow:hidden;border:1px solid var(--tile-border);border-radius:3px;padding:5px 7px;cursor:pointer;color:var(--tile-text);box-sizing:border-box}
+.tile:hover{filter:brightness(1.07)}
+.tile.selected{outline:3px solid var(--accent2);outline-offset:-3px;z-index:2}
+.tile.pending{opacity:.55}
+.tile .tileName{font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 transparent}
+.tile .tileMeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tile-meta)}
+.tile.more{cursor:default;background:var(--sel)!important;color:var(--text)}
+.treemapEmpty{padding:24px;color:var(--muted)}
+
+/* v7 theme picker next to language */
+.themePick{display:flex;gap:4px;align-items:center;white-space:nowrap}
+
+/* ===== v10 unified Bufflo screen: big-icon toolbar + list + statusbar ===== */
+body{font-size:14.5px}
+header{padding:8px 14px;gap:8px;flex:none}
+header .logo{font-size:20px;white-space:nowrap}
+.navGroup{display:inline-flex;gap:4px}
+.navGroup button,#homeBtn,#goBtn{min-height:38px;padding:6px 14px;font-size:15px;border-radius:8px}
+#path{padding:9px 14px;border-radius:999px;font-size:14.5px}
+#goBtn{background:var(--panel2);color:var(--accent2);font-weight:bold;border-color:var(--accent)}
+header select{min-height:38px;border-radius:8px;font-size:14px}
+.chk{font-size:14px}.chk input{width:17px;height:17px}
+#toolbar{padding:6px 10px;gap:4px;align-items:stretch;flex:none}
+#toolbar button{position:relative;min-width:64px;min-height:60px;padding:5px 10px 4px;border-radius:10px;justify-content:center}
+#toolbar .ic{font-size:29px;line-height:1.15}
+#toolbar .lbl{font-size:11.5px}
+#toolbar button.primary{background:var(--accent);color:var(--on-accent);font-weight:bold}
+#toolbar button.primary:hover{background:var(--accent2)}
+#clipInfo{align-self:center;margin-left:8px;font-size:13.5px}
+/* fast hover tooltip (no native-title delay) */
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;
+  transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:12.5px;font-weight:normal;
+  padding:4px 10px;border-radius:6px;white-space:nowrap;z-index:60;pointer-events:none;
+  opacity:0;animation:tipIn .12s ease .15s forwards}
+@keyframes tipIn{to{opacity:1}}
+#left{width:300px;background:var(--side)}
+.sideTitle{font-size:12.5px;padding:12px 14px 5px}
+.sideItem,.diskItem{padding:7px 14px;font-size:14.5px;border-left:3px solid transparent}
+.sideItem.active,.diskItem.active{border-left-color:var(--accent);font-weight:bold}
+.treeRow{padding:5px 8px;font-size:14.5px;border-left:3px solid transparent}
+.treeRow.active{border-left-color:var(--accent);font-weight:bold}
+th,td{padding:10px 12px;font-size:14.5px}
+thead th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tbody td:first-child{font-weight:600;font-size:15px}
+tbody tr{border-left:3px solid transparent}
+tbody tr.selected{border-left-color:var(--accent)}
+.bar{height:12px}
+.emptyRow td{border-bottom:none}
+.emptyRow:hover{background:transparent}
+.emptyBox{text-align:center;padding:56px 20px;color:var(--muted);font-size:15px}
+.emptyIc{font-size:52px;line-height:1.2;margin-bottom:8px}
+.treemapEmpty{text-align:center;padding:56px 20px;font-size:15px}
+.treemapEmpty::before{content:"📂";display:block;font-size:52px;margin-bottom:8px}
+#statusbar{position:static;flex:none;display:flex;align-items:center;gap:12px;
+  padding:6px 14px;background:var(--panel);border-top:1px solid var(--line);
+  font-size:13.5px;color:var(--muted);border-radius:0}
+#statusbar .sp{flex:1}
+#status{padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ver{font-size:11.5px;white-space:nowrap}
+
+/* ===== v11: back to BuffloZip v25 size (13px text, 20px icons) =====
+   Bufflo: the enlarged common size was too big; keep only the tooltips.
+   No program name in front of the menu. Themes/status bar unchanged. */
+body{font-size:13px}
+header{padding:4px 8px;gap:6px}
+.navGroup button,#homeBtn,#goBtn{min-height:0;padding:4px 10px;font-size:13px;border-radius:6px}
+#path{padding:6px 10px;font-size:13px}
+header select{min-height:0;padding:3px 6px;border-radius:7px;font-size:13px}
+.chk{font-size:13px}.chk input{width:15px;height:15px}
+#toolbar{padding:4px 8px;gap:2px}
+#toolbar button{min-width:0;min-height:0;padding:4px 12px;border-radius:8px}
+#toolbar .ic{font-size:20px;line-height:1.1}
+#toolbar .lbl{font-size:12px;line-height:1.2}
+#clipInfo{font-size:12px}
+[data-tip]:hover::after{font-size:12px;padding:4px 8px}
+#left{width:280px}
+.sideTitle{font-size:12px;padding:8px 12px 4px}
+.sideItem,.diskItem{padding:4px 12px;font-size:13px}
+.treeRow{padding:3px 6px;font-size:13px}
+th,td{padding:4px 10px;font-size:13px}
+thead th{padding:6px 10px;font-size:12px}
+tbody td:first-child{font-size:13px}
+.bar{height:10px}
+.emptyBox{padding:40px 20px;font-size:13px}
+.emptyIc{font-size:36px}
+.treemapEmpty{padding:40px 20px;font-size:13px}
+.treemapEmpty::before{font-size:36px}
+.diskNums{font-size:12px}
+#curDisk{padding:6px 10px}
+#statusbar{padding:4px 10px;font-size:13px}
+#ver{font-size:11px}
+
+
+/* ===== v12: menubar on top, nav+path down on the disk free-space row,
+   Korean on/off toggle (BuffloZip v25 size kept) ===== */
+#menubar{display:flex;align-items:center;gap:2px;padding:2px 8px;background:var(--side);
+  border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+#menubar .sp{flex:1}
+.menu{position:relative}
+.menu>button{background:none;border:none;padding:4px 10px;border-radius:6px;font-size:13px}
+.menu>button:hover,.menu.open>button{background:var(--hover)}
+.dropdown{display:none;position:absolute;top:100%;left:0;z-index:70;min-width:240px;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;
+  box-shadow:0 8px 24px rgba(80,60,20,.25)}
+.menu.open .dropdown{display:block}
+.dropdown button{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;
+  padding:6px 10px;border-radius:6px;text-align:left;font-size:13px;color:var(--text)}
+.dropdown button:hover{background:var(--hover)}
+.dropdown .dd-label{flex:1;white-space:nowrap}
+.dropdown button>span:last-child:not(.dd-label){color:var(--muted);margin-left:20px;white-space:nowrap}
+.dropdown .dd-check{width:16px;text-align:center;color:var(--accent2)}
+.dropdown hr{border:none;border-top:1px solid var(--line-soft);margin:4px 2px}
+#menubar .chk{margin:0 4px}
+/* Korean on/off switch */
+#langToggle{display:inline-flex;align-items:center;gap:7px;padding:3px 8px;border-radius:999px;
+  background:var(--input);border:1px solid var(--line);font-size:13px}
+#langToggle .switch{display:inline-block;width:36px;height:19px;border-radius:999px;
+  background:var(--line);position:relative;transition:background .15s;flex:none}
+#langToggle .knob{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;
+  background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+#langToggle.on .switch{background:var(--accent)}
+#langToggle.on .knob{left:19px}
+#langState{font-size:11px;font-weight:bold;color:var(--muted);min-width:24px;text-align:left}
+#langToggle.on #langState{color:var(--accent2)}
+#langToggle.on #langLbl{font-weight:bold}
+/* nav + path + current-disk free space, one row above the list */
+#navDiskBar{display:flex;gap:6px;align-items:center;padding:6px 10px;flex:none;flex-wrap:wrap;
+  background:var(--panel);border-bottom:1px solid var(--line)}
+#navDiskBar .navGroup button,#navDiskBar #homeBtn,#navDiskBar #goBtn{padding:4px 10px;font-size:13px;border-radius:6px}
+#navDiskBar #path{flex:1 1 220px;min-width:160px;padding:6px 10px;font-size:13px;
+  border:1px solid var(--line);border-radius:999px;background:var(--input);color:var(--text)}
+#curDisk{display:none;gap:8px;align-items:center;padding:0;background:none;border-bottom:none;
+  flex:0 1 auto;white-space:nowrap}
+#curDisk .diskBar.wide{flex:0 1 200px;min-width:90px}
+
+/* ===== Common progress status window (2026-12-23) — pastel/caramel, theme vars ===== */
+.oma-prog{position:fixed;right:18px;bottom:44px;z-index:9999;width:min(390px,92vw);
+  background:var(--panel);color:var(--text);border:1.5px solid var(--line);border-radius:16px;
+  padding:13px 15px 11px;box-shadow:0 14px 38px rgba(90,60,25,.30);font-size:13px}
+.oma-prog[hidden]{display:none!important}
+.oma-prog.is-done{border-color:var(--accent)}
+.oma-prog.is-error{border-color:var(--danger)}
+.oma-prog-head{display:flex;align-items:center;gap:10px}
+.oma-prog-title{flex:1;font-weight:700;word-break:break-all}
+.oma-prog.is-error .oma-prog-title{color:var(--danger)}
+.oma-prog-close{flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+  border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:12px}
+.oma-prog-close:hover{background:var(--hover)}
+.oma-prog-close[hidden]{display:none!important}
+.oma-prog-current{margin-top:5px;color:var(--muted);font-size:12px;word-break:break-all;
+  white-space:pre-line;max-height:84px;overflow-y:auto}
+.oma-prog-current:empty{display:none}
+.oma-prog-bar{margin-top:9px;height:13px;border-radius:999px;overflow:hidden;
+  background:var(--panel2);border:1px solid var(--line-soft);position:relative}
+.oma-prog-fill{height:100%;width:0;border-radius:999px;transition:width .18s ease;
+  background:linear-gradient(90deg,var(--accent),var(--accent2,var(--accent)))}
+.oma-prog.is-error .oma-prog-fill{background:var(--danger)}
+.oma-prog-fill.indeterminate{width:38%!important;position:absolute;left:0;
+  animation:oma-prog-slide 1.15s ease-in-out infinite alternate}
+@keyframes oma-prog-slide{from{left:0}to{left:62%}}
+.oma-prog-meta{margin-top:7px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}

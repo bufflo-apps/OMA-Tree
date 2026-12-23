@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OMA-Tree</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<!-- v12: top menubar like the other Bufflo apps (File/Edit/Tools/Help first,
+     no program name in front — that stays in the title bar). Korean is an
+     on/off toggle, not a dropdown. -->
+<header id="menubar">
+  <div class="menu"><button id="menuFile">File</button><div class="dropdown">
+    <button data-act="newFolder"><span class="dd-label" id="mNewFolder">New folder</span></button>
+    <button data-act="bookmark"><span class="dd-label" id="mBookmark">Bookmark current folder</span></button>
+    <button data-act="open"><span class="dd-label" id="mOpen">Open selected</span></button>
+    <button data-act="openExternal"><span class="dd-label" id="mOpenExternal">Open in file manager</span></button>
+    <hr>
+    <button data-act="rescan"><span class="dd-label" id="mRescan">Rescan</span><span>F5</span></button>
+  </div></div>
+  <div class="menu"><button id="menuEdit">Edit</button><div class="dropdown">
+    <button data-act="cut"><span class="dd-label" id="mCut">Cut</span><span>Ctrl+X</span></button>
+    <button data-act="paste"><span class="dd-label" id="mPaste">Paste</span><span>Ctrl+V</span></button>
+    <button data-act="rename"><span class="dd-label" id="mRename">Rename</span><span>F2</span></button>
+    <button data-act="copyPath"><span class="dd-label" id="mCopyPath">Copy path</span></button>
+    <hr>
+    <button data-act="delete"><span class="dd-label" id="mDelete">Delete</span><span>Del</span></button>
+    <button data-act="deletePermanent"><span class="dd-label" id="mDeletePermanent">Delete permanently…</span><span>Shift+Del</span></button>
+  </div></div>
+  <div class="menu"><button id="menuTools">Tools</button><div class="dropdown">
+    <button data-act="calcSizes"><span class="dd-check" id="mCalcCheck">☑</span><span class="dd-label" id="mCalc">Folder sizes</span></button>
+    <button data-act="showHidden"><span class="dd-check" id="mHiddenCheck">☐</span><span class="dd-label" id="mHidden">Hidden files</span></button>
+    <hr>
+    <button data-act="viewList"><span class="dd-label" id="mViewList">List view</span></button>
+    <button data-act="viewTree"><span class="dd-label" id="mViewTree">TreeMap view</span></button>
+    <hr>
+    <button data-act="rescan"><span class="dd-label" id="mRescan2">Rescan disks &amp; folders</span><span>F5</span></button>
+  </div></div>
+  <div class="menu"><button id="menuHelp">Help</button><div class="dropdown">
+    <button data-act="help"><span class="dd-label" id="mHelp">How it works</span></button>
+    <button data-act="about"><span class="dd-label" id="mAbout">About OMA-Tree</span></button>
+  </div></div>
+  <span class="sp"></span>
+  <label class="chk"><input type="checkbox" id="calcSizes" checked><span id="calcLbl">Folder sizes</span></label>
+  <label class="chk"><input type="checkbox" id="showHidden"><span id="hiddenLbl">Hidden</span></label>
+  <button id="langToggle" role="switch" aria-checked="false" data-tip="Korean on/off"><span id="langLbl">한국어</span><span class="switch"><span class="knob"></span></span><span id="langState">OFF</span></button>
+  <label class="themePick" title="Theme">🎨 <select id="theme"><optgroup id="themeDark" label="Dark"><option value="dark-green">Dark Green</option><option value="navy">Navy</option><option value="dark-gray">Dark Gray</option></optgroup><optgroup id="themeCalm" label="Calm"><option value="caramel">Cafe Caramel</option><option value="light-gray">Light Gray</option><option value="slate">Slate Blue</option></optgroup></select></label>
+</header>
+<div id="toolbar">
+<button id="rescanBtn" class="primary" data-tip="Rescan (F5)"><span class="ic">🔄</span><span class="lbl" id="rescanLbl">Rescan</span></button>
+<button id="newFolderBtn" data-tip="New folder"><span class="ic">📁</span><span class="lbl" id="newFolderLbl">New folder</span></button>
+<button id="bookmarkBtn" data-tip="Bookmark current folder"><span class="ic">⭐</span><span class="lbl" id="bookmarkLbl">Bookmark</span></button>
+<button id="cutBtn" data-tip="Cut (Ctrl+X)"><span class="ic">✂️</span><span class="lbl" id="cutLbl">Cut</span></button>
+<button id="pasteBtn" data-tip="Paste (Ctrl+V)"><span class="ic">📋</span><span class="lbl" id="pasteLbl">Paste</span></button>
+<button id="renameBtn" data-tip="Rename (F2)"><span class="ic">✏️</span><span class="lbl" id="renameLbl">Rename</span></button>
+<button id="deleteBtn" data-tip="Delete (Del)"><span class="ic">🗑️</span><span class="lbl" id="deleteLbl">Delete</span></button>
+<button id="openBtn" data-tip="Open selected"><span class="ic">📂</span><span class="lbl" id="openLbl">Open</span></button>
+<span class="viewSwitch" role="group" aria-label="View">
+<button id="viewListBtn" data-tip="List view"><span class="ic">📄</span><span class="lbl" id="viewListLbl">List</span></button><button id="viewTreeBtn" data-tip="TreeMap view — tile area = size"><span class="ic">▦</span><span class="lbl" id="viewTreeLbl">TreeMap</span></button>
+</span>
+<span id="clipInfo"></span>
+</div>
+<main>
+<aside id="left">
+  <div class="sideTitle"><span id="disksTitle">Disks</span> <button id="disksRefresh" title="Refresh">⟳</button></div>
+  <div id="disks"></div>
+  <div class="sideTitle" id="placesTitle">Places</div>
+  <div id="places"></div>
+  <div class="sideTitle" id="bookmarksTitle">Bookmarks</div>
+  <div id="bookmarks"></div>
+  <div class="sideTitle" id="treeTitle">Folders</div>
+  <div id="tree"></div>
+</aside>
+<section id="right">
+  <!-- v12: home / direction arrows / path input moved down to the
+       current-disk free-space row, above the list. -->
+  <div id="navDiskBar">
+    <span class="navGroup"><button id="backBtn" data-tip="Back (Alt+←)">←</button><button id="fwdBtn" data-tip="Forward (Alt+→)">→</button><button id="upBtn" data-tip="Up one folder">↑</button></span><button id="homeBtn">Home</button>
+    <input id="path" placeholder="/home/...">
+    <button id="goBtn">Go</button>
+    <span id="curDisk"></span>
+  </div>
+  <div id="tableWrap">
+  <table><thead><tr>
+    <th id="thName" data-sort="name">Name</th><th id="thSize" data-sort="size">Size</th><th id="thPct" data-sort="size">%</th><th id="thFiles" data-sort="files">Files</th><th id="thModified" data-sort="modified">Modified</th>
+  </tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div id="treemapWrap" hidden>
+    <div id="treemap"></div>
+  </div>
+</section>
+</main>
+<div id="ctxMenu"></div>
+<footer id="statusbar"><span id="status"></span><span class="sp"></span><span id="ver">omatree-v14 · v0.14.0</span></footer>
+<script src="treemap.js"></script>
+<script src="app.js"></script></body></html>

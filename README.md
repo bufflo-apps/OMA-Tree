@@ -1,5 +1,7 @@
 # OMA-Tree v14 (0.14.0)
 
+![OMA-Tree screenshot](docs/screenshot.png)
+
 > v14 (0.14.0): renamed from BuffloTree to OMA-Tree (OMA- = public distribution, Bufflo = internal). No feature change. Do not build v13 or older for distribution.
 
 

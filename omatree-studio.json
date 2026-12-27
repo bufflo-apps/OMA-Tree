@@ -1,0 +1,81 @@
+{
+ "apps": [
+  {
+   "id": "bufflotree",
+   "name": "OMA-Tree",
+   "kind": "desktop",
+   "latest": "v17",
+   "zip_prefix": "omatree",
+   "design": "Fast explorer + folder-size TreeMap: disks/places/bookmarks/tree left, list/TreeMap right. Rust+Tauri, 6 themes, English default / Korean toggle.",
+   "features": [
+    "Folder sizes in background with TreeMap tiles",
+    "Rescan disks & folders (F5)",
+    "Move by drag & drop or cut/paste, rename, trash/permanent delete",
+    "Common progress status window: job name, current item, % + bar, done/total count and elapsed time while working; completion notice with Close button, error notice on failure. Unknown totals show an animated indeterminate bar (no fake %).",
+    "Parallel folder-size scan + disk cache across sessions",
+    "Largest files finder (top N, min size)",
+    "Duplicate files finder (SHA-256, wasted space, trash extras)",
+    "Export list/results CSV/JSON/HTML, name filter",
+    "File-type statistics by extension/category, oldest files with age distribution",
+    "Cleanup candidates (cache/temp/backup/empty files/empty folders/broken links) with trash",
+    "Scan snapshots: save per-folder totals, compare with now (grown/shrunk/new/deleted)"
+   ],
+   "memo": "v17 QDirStat/TreeSize-style: file-type statistics, oldest files + age buckets, cleanup candidates with select-all/trash, scan snapshots saved to ~/.local/share/oma-tree/snapshots and compared with a fresh scan. PC build/run not yet confirmed.",
+   "links": [],
+   "github": "",
+   "site": "",
+   "versions": [
+    {
+     "version": "v17",
+     "date": "2026-12-28",
+     "note": "Type statistics, oldest files, cleanup, scan snapshots + compare.",
+     "blocked": false,
+     "status": "최신",
+     "memo": ""
+    },
+    {
+     "version": "v16",
+     "date": "2026-12-27",
+     "note": "Speed+features: parallel scan, disk cache, largest files, duplicates, export, filter.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v15",
+     "date": "2026-12-27",
+     "note": "Memory + TreeMap fix: treemap syntax error, virtualized list (100k items ~51 DOM rows), LRU cache, scan cancellation, iterative scan.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v14",
+     "date": "2026-12-24",
+     "note": "Renamed to OMA-Tree (OMA- distribution naming). No feature change.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v12",
+     "date": "2026-12-20",
+     "note": "Menubar layout like other Bufflo apps, nav+disk row above list.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v13",
+     "date": "2026-12-23",
+     "note": "Common progress status window: folder-size calc with real folder count %, rescan, move/delete/create/rename with count, completion/error notice with Close. Background size calc never overwrites a completion/error notice.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    }
+   ],
+   "last_run_method": "",
+   "alarm_seen_version": ""
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.bufflo.bufflodisk</id>
+  <name>OMA-Tree</name>
+  <summary>Fast explorer + folder-size TreeMap</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <!-- project_license: not declared in the source tree yet; add the
+       real license here (and a LICENSE file) before publishing. -->
+  <description>
+    <p>
+      OMA-Tree is a fast file explorer with folder-size calculation
+      and a TreeMap view, largest-files, duplicate-files, file-type,
+      oldest-files and cleanup analysis, scan snapshots with
+      comparison, report export (CSV/JSON/HTML/PDF), and SMART disk
+      health. Folder sizes scan in parallel with mount boundaries
+      and are cached between sessions.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.bufflo.bufflodisk.desktop</launchable>
+  <categories>
+    <category>System</category>
+    <category>FileTools</category>
+    <category>FileManager</category>
+  </categories>
+  <keywords>
+    <keyword>disk</keyword>
+    <keyword>usage</keyword>
+    <keyword>treemap</keyword>
+    <keyword>cleanup</keyword>
+    <keyword>duplicates</keyword>
+  </keywords>
+  <releases>
+    <release version="0.23.0" date="2026-12-28">
+      <description>
+        <p>
+          Safety fixes: moving a folder into itself through a
+          symlink is blocked, cross-filesystem move/trash preserves
+          permissions, timestamps, FIFOs and hard links, protected
+          system and credential paths are excluded from cleanup,
+          trash follows the freedesktop specification, duplicate
+          selection always keeps one copy, broken settings no longer
+          blank the window, and external tools can no longer
+          deadlock on large output.
+        </p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

@@ -1,0 +1,50 @@
+# Flatpak manifest for OMA-Tree (v23, 0.23.0).
+# Build:  flatpak-builder --user --install --force-clean build-dir packaging/com.bufflo.bufflodisk.yml
+#         (or ./packaging/build-packages.sh flatpak)
+# Notes:
+#   * Crates are fetched during the build (--share=network in
+#     build-options); for an offline/Flathub build, vendor them
+#     first (cargo vendor) and add the generated sources file.
+#   * A disk-usage explorer must see the whole filesystem, hence
+#     --filesystem=host. The home Trash is used (not the app's
+#     private data dir) so the desktop file manager can restore
+#     items trashed from the Flatpak build.
+#   * smartctl on the host is not available inside the sandbox;
+#     the app shows an install hint instead of failing.
+app-id: com.bufflo.bufflodisk
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: bufflotree
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=host
+  # Update check (user-configured URL, manual or at startup).
+  - --share=network
+  # "Open in file manager" / open file through the desktop portal.
+  - --talk-name=org.freedesktop.portal.OpenURI
+modules:
+  - name: oma-tree
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      build-args:
+        - --share=network
+      env:
+        CARGO_HOME: /run/build/oma-tree/cargo
+    build-commands:
+      - cargo build --release --manifest-path src-tauri/Cargo.toml
+      - install -Dm755 src-tauri/target/release/bufflotree /app/bin/bufflotree
+      - install -Dm644 src-tauri/icons/32x32.png /app/share/icons/hicolor/32x32/apps/com.bufflo.bufflodisk.png
+      - install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/com.bufflo.bufflodisk.png
+      - install -Dm644 src-tauri/icons/256x256.png /app/share/icons/hicolor/256x256/apps/com.bufflo.bufflodisk.png
+      - install -Dm644 packaging/com.bufflo.bufflodisk.desktop /app/share/applications/com.bufflo.bufflodisk.desktop
+      - install -Dm644 packaging/com.bufflo.bufflodisk.metainfo.xml /app/share/metainfo/com.bufflo.bufflodisk.metainfo.xml
+    sources:
+      - type: dir
+        path: ..

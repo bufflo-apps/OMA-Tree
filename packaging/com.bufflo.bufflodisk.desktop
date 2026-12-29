@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=OMA-Tree
+Comment=Fast explorer + folder-size TreeMap
+Exec=bufflotree
+Icon=com.bufflo.bufflodisk
+Categories=System;FileTools;FileManager;
+Keywords=disk;usage;treemap;folder;size;cleanup;duplicates;
+StartupWMClass=com.bufflo.bufflodisk
+Terminal=false

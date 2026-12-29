@@ -1,0 +1,137 @@
+{
+ "apps": [
+  {
+   "id": "bufflotree",
+   "name": "OMA-Tree",
+   "kind": "desktop",
+   "latest": "v23",
+   "zip_prefix": "omatree",
+   "design": "Fast explorer + folder-size TreeMap: disks/places/bookmarks/tree left, list/TreeMap right. Rust+Tauri, 6 themes, English default / Korean toggle.",
+   "features": [
+    "Folder sizes in background with TreeMap tiles",
+    "Rescan disks & folders (F5)",
+    "Move by drag & drop or cut/paste, rename, trash/permanent delete",
+    "Common progress status window: job name, current item, % + bar, done/total count and elapsed time while working; completion notice with Close button, error notice on failure. Unknown totals show an animated indeterminate bar (no fake %).",
+    "Parallel folder-size scan + disk cache across sessions",
+    "Largest files finder (top N, min size)",
+    "Duplicate files finder (SHA-256, wasted space, trash extras)",
+    "Export list/results CSV/JSON/HTML, name filter",
+    "File-type statistics by extension/category, oldest files with age distribution",
+    "Cleanup candidates (cache/temp/backup/empty files/empty folders/broken links) with trash",
+    "Scan snapshots: save per-folder totals, compare with now (grown/shrunk/new/deleted)",
+    "Mount-boundary scan: virtual FS excluded, other mounts skipped unless opened, unreadable/skipped folders reported",
+    "Capacity reconciliation at mount root: reserved + not-in-list gap rows, known+difference=used, % based on disk used",
+    "Report export HTML (styled) / PDF (chromium/wkhtmltopdf/weasyprint, built-in fallback)",
+    "SMART disk health badge + Tools menu (smartctl if installed, install hint otherwise)",
+    "Update check with user-set URL (manual or at startup, never auto-installs)",
+    "Error log with masked paths, exported only after user consent",
+    "Settings backup/restore (Downloads/omatree-settings*.json)",
+    "Packaging: deb/rpm/AppImage targets + Flatpak manifest (packaging/)"
+   ],
+   "memo": "v23: full-audit safety fixes (self-move via symlink blocked, cross-FS copy preserves mode/times/FIFO/hardlink/sparse + socket refused + partial-copy cleanup, protected system/credential paths excluded from cleanup and blocked for rename/move/delete, confirm lists actual paths, duplicate keep-one enforced, freedesktop trash incl. topdir .Trash-$uid, async commands + drained external-tool pipes, broken settings/cache recovery without overwrite, Flatpak GNOME48+metainfo, deb/rpm deps). No UI/feature changes beyond safety prompts. PC build/run not yet confirmed.",
+   "links": [],
+   "github": "",
+   "site": "",
+   "versions": [
+    {
+     "version": "v23",
+     "date": "2026-12-28",
+     "note": "Full-audit safety fixes: self-move through symlinked destination blocked; cross-filesystem move/trash preserves mode (never widened), timestamps, hard links, symlinks, FIFOs, sparse holes, refuses sockets, partial copy removed and source kept on failure, recursive ops never cross an inner mount; protected paths (/etc, /usr, ~/.ssh, credential stores) blocked for rename/move/delete and excluded from cleanup with count shown; delete confirm lists actual paths; duplicate selection keeps at least one copy; freedesktop trash (percent-encoded Path, local DeletionDate, O_EXCL info, topdir .Trash-$uid); commands async on blocking threads, external-tool pipes drained (no deadlock); broken settings/backup/cache recovered without blank window or overwrite; Flatpak manifest GNOME 48 + metainfo, deb/rpm dependencies declared. v22 and below superseded.",
+     "blocked": false,
+     "status": "최신",
+     "memo": ""
+    },
+    {
+     "version": "v22",
+     "date": "2026-12-28",
+     "note": "Deep-test bug fixes: snapshot via relative/symlinked root (no ancestors to /, file counts match scan, fifo/hardlink-dup/skipped-only folders kept); symlink behind unreadable folder no longer 'broken'; largest/oldest symlink marker; folder-size completion exactly once; cancellation per folder; stacked-mount topmost fstype; mount-point unescape panic; exports/rename/move/trash never overwrite or follow a broken symlink; same-second snapshots no longer overwrite; CSV UTF-8 BOM + header when empty; built-in PDF drops CSS text and wraps long lines. No UI/feature changes. v21 and below superseded.",
+     "blocked": false,
+     "status": "이전",
+     "memo": ""
+    },
+    {
+     "version": "v21",
+     "date": "2026-12-28",
+     "note": "Report HTML/PDF export; SMART disk health (smartctl, hint if missing); update check via user URL (manual/startup, never forced); masked error log exported only with consent; settings backup/restore; deb/rpm/AppImage + Flatpak manifest. v18 mount-boundary scan rules unchanged. v20 and below superseded. (v21 superseded by v22.)",
+     "blocked": false,
+     "status": "이전",
+     "memo": ""
+    },
+    {
+     "version": "v20",
+     "date": "2026-12-28",
+     "note": "Mount-root capacity reconciliation: reserved + not-in-list difference rows, known+difference=used, % based on disk used (list+TreeMap). v19 and below do not build.",
+     "blocked": false,
+     "status": "이전",
+     "memo": ""
+    },
+    {
+     "version": "v19",
+     "date": "2026-12-28",
+     "note": "Compile fix E0382 partial move (largest/oldest). v18 and below do not build.",
+     "blocked": true,
+     "status": "빌드 금지",
+     "memo": ""
+    },
+    {
+     "version": "v18",
+     "date": "2026-12-28",
+     "note": "Virtual FS excluded; other disk/NFS/tmpfs/snap mounts skipped unless opened directly; symlink/hardlink counted once; unreadable+skipped folders in results and snapshots; oldest progress + symlink size fixed; cleanup one parallel pass, batched snapshot aggregation, entry metadata, workers cores x2 max 16. v17 and below do not build.",
+     "blocked": true,
+     "status": "빌드 금지",
+     "memo": ""
+    },
+    {
+     "version": "v17",
+     "date": "2026-12-28",
+     "note": "Type statistics, oldest files, cleanup, scan snapshots + compare.",
+     "blocked": true,
+     "status": "빌드 금지",
+     "memo": ""
+    },
+    {
+     "version": "v16",
+     "date": "2026-12-27",
+     "note": "Speed+features: parallel scan, disk cache, largest files, duplicates, export, filter.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v15",
+     "date": "2026-12-27",
+     "note": "Memory + TreeMap fix: treemap syntax error, virtualized list (100k items ~51 DOM rows), LRU cache, scan cancellation, iterative scan.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v14",
+     "date": "2026-12-24",
+     "note": "Renamed to OMA-Tree (OMA- distribution naming). No feature change.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v12",
+     "date": "2026-12-20",
+     "note": "Menubar layout like other Bufflo apps, nav+disk row above list.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    },
+    {
+     "version": "v13",
+     "date": "2026-12-23",
+     "note": "Common progress status window: folder-size calc with real folder count %, rescan, move/delete/create/rename with count, completion/error notice with Close. Background size calc never overwrites a completion/error notice.",
+     "blocked": false,
+     "status": "",
+     "memo": ""
+    }
+   ],
+   "last_run_method": "",
+   "alarm_seen_version": ""
+  }
+ ]
+}
